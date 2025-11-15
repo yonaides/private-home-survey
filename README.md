@@ -1,19 +1,42 @@
-# FHEVM React Template
+# 🏡 FHE Home Survey DApp
 
-A minimal React frontend template for building FHEVM-enabled decentralized applications (dApps). This template provides a simple development interface for interacting with FHEVM smart contracts, specifically the `FHECounter.sol` contract.
+A browser-based decentralized application (dApp) for conducting a **home buying survey** with **privacy-preserving encryption** using **Fully Homomorphic Encryption (FHE)** on the **FHEVM** network.
 
-## 🚀 What is FHEVM?
+This dApp lets users answer a short survey about age, salary, preferred city, and desired house price. Answers are encrypted, submitted on-chain, and can later be decrypted — all without revealing your data. 🔐
 
-FHEVM (Fully Homomorphic Encryption Virtual Machine) enables computation on encrypted data directly on Ethereum. This template demonstrates how to build dApps that can perform computations while keeping data private.
+---
 
 ## ✨ Features
 
-- **🔐 FHEVM Integration**: Built-in support for fully homomorphic encryption
-- **⚛️ React + Next.js**: Modern, performant frontend framework
-- **🎨 Tailwind CSS**: Utility-first styling for rapid UI development
-- **🔗 RainbowKit**: Seamless wallet connection and management
-- **🌐 Multi-Network Support**: Works on both Sepolia testnet and local Hardhat node
-- **📦 Monorepo Structure**: Organized packages for SDK, contracts, and frontend
+- 🦊 **Wallet Integration:** Connect using MetaMask or any Ethereum wallet via RainbowKit & Wagmi.  
+- 🔒 **Privacy-Preserving Survey:** Responses are encrypted with FHE before being sent to the blockchain.  
+- 🔓 **Decrypt Results:** Only you can decrypt and view your survey results.  
+- ✅ **Auto-Highlighted Options:** Selected answers are highlighted after decryption.  
+- 🎨 **Modern Dark UI:** Dark theme with gradient backgrounds, interactive buttons, and hover effects.  
+- 📱 **Responsive Layout:** Works beautifully on desktop and mobile.
+
+---
+
+## 📝 Survey Questions
+
+The survey contains 4 questions:
+
+1. 👶 **Age Range:** 18–25, 26–35, 36–45, 46+  
+2. 💵 **Expected Monthly Salary:** <$10k, $10k–20k, $20k–40k, >$40k  
+3. 🌆 **Preferred City to Buy a House:** New York, Los Angeles, Chicago, Houston  
+4. 🏠 **Desired House Price Range:** $1M, $2M, $4M, $6M  
+
+---
+
+## 🛠️ Tech Stack
+
+- ⚛️ **Frontend:** React 18 / Next.js  
+- 🦊 **Wallet Integration:** RainbowKit + Wagmi  
+- 🔬 **FHE Integration:** `@fhevm-sdk`  
+- ⛓️ **Blockchain:** FHEVM (Fully Homomorphic Ethereum Virtual Machine)  
+- 🎨 **UI:** TailwindCSS, Lucide Icons  
+
+---
 
 ## 📋 Prerequinextjss
 
@@ -31,7 +54,7 @@ Before you begin, ensure you have:
 ```bash
 # Clone the repository
 git clone <repository-url>
-cd fhevm-react-template
+cd private-home-survey
 
 # Initialize submodules (includes fhevm-hardhat-template)
 git submodule update --init --recursive
@@ -124,7 +147,7 @@ For more details, see the [MetaMask development guide](https://docs.metamask.io/
 This template uses a monorepo structure with three main packages:
 
 ```
-fhevm-react-template/
+private-home-survey/
 ├── packages/
 │   ├── fhevm-hardhat-template/    # Smart contracts & deployment
 │   ├── fhevm-sdk/                 # FHEVM SDK package
@@ -134,8 +157,8 @@ fhevm-react-template/
 
 ### Key Components
 
-#### 🔗 FHEVM Integration (`packages/nextjs/hooks/fhecounter-example/`)
-- **`useFHECounterWagmi.tsx`**: Example hook demonstrating FHEVM contract interaction
+#### 🔗 FHEVM Integration (`packages/nextjs/hooks`)
+- **`useFHEHomeSurvey.ts`**: Example hook demonstrating FHEVM contract interaction
 - Essential hooks for FHEVM-enabled smart contract communication
 - Easily copyable to any FHEVM + React project
 
