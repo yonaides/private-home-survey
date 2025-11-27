@@ -2,7 +2,7 @@
 pragma solidity ^0.8.24;
 
 import {FHE, euint32, externalEuint32} from "@fhevm/solidity/lib/FHE.sol";
-import {SepoliaConfig} from "@fhevm/solidity/config/ZamaConfig.sol";
+import {ZamaEthereumConfig} from "@fhevm/solidity/config/ZamaConfig.sol";
 
 /**
  * @title FHEHomeSurvey
@@ -10,7 +10,7 @@ import {SepoliaConfig} from "@fhevm/solidity/config/ZamaConfig.sol";
  *      Participants may submit encrypted answers exactly once.
  *      Survey answers must be encoded as uint32 before encryption on the client.
  */
-contract FHEHomeSurvey is SepoliaConfig {
+contract FHEHomeSurvey is ZamaEthereumConfig {
     /// @notice Stores encrypted survey data for each participant.
     mapping(address => euint32) private encryptedAnswers;
 

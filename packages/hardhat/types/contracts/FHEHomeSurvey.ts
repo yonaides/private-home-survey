@@ -23,12 +23,16 @@ import type {
 export interface FHEHomeSurveyInterface extends Interface {
   getFunction(
     nameOrSignature:
+      | "confidentialProtocolId"
       | "getEncryptedSurvey"
       | "isCompleted"
-      | "protocolId"
       | "submitSurvey"
   ): FunctionFragment;
 
+  encodeFunctionData(
+    functionFragment: "confidentialProtocolId",
+    values?: undefined
+  ): string;
   encodeFunctionData(
     functionFragment: "getEncryptedSurvey",
     values: [AddressLike]
@@ -36,10 +40,6 @@ export interface FHEHomeSurveyInterface extends Interface {
   encodeFunctionData(
     functionFragment: "isCompleted",
     values: [AddressLike]
-  ): string;
-  encodeFunctionData(
-    functionFragment: "protocolId",
-    values?: undefined
   ): string;
   encodeFunctionData(
     functionFragment: "submitSurvey",
@@ -47,6 +47,10 @@ export interface FHEHomeSurveyInterface extends Interface {
   ): string;
 
   decodeFunctionResult(
+    functionFragment: "confidentialProtocolId",
+    data: BytesLike
+  ): Result;
+  decodeFunctionResult(
     functionFragment: "getEncryptedSurvey",
     data: BytesLike
   ): Result;
@@ -54,7 +58,6 @@ export interface FHEHomeSurveyInterface extends Interface {
     functionFragment: "isCompleted",
     data: BytesLike
   ): Result;
-  decodeFunctionResult(functionFragment: "protocolId", data: BytesLike): Result;
   decodeFunctionResult(
     functionFragment: "submitSurvey",
     data: BytesLike
@@ -104,6 +107,8 @@ export interface FHEHomeSurvey extends BaseContract {
     event?: TCEvent
   ): Promise<this>;
 
+  confidentialProtocolId: TypedContractMethod<[], [bigint], "view">;
+
   getEncryptedSurvey: TypedContractMethod<
     [user: AddressLike],
     [string],
@@ -111,8 +116,6 @@ export interface FHEHomeSurvey extends BaseContract {
   >;
 
   isCompleted: TypedContractMethod<[user: AddressLike], [boolean], "view">;
-
-  protocolId: TypedContractMethod<[], [bigint], "view">;
 
   submitSurvey: TypedContractMethod<
     [payload: BytesLike, proof: BytesLike],
@@ -125,14 +128,14 @@ export interface FHEHomeSurvey extends BaseContract {
   ): T;
 
   getFunction(
+    nameOrSignature: "confidentialProtocolId"
+  ): TypedContractMethod<[], [bigint], "view">;
+  getFunction(
     nameOrSignature: "getEncryptedSurvey"
   ): TypedContractMethod<[user: AddressLike], [string], "view">;
   getFunction(
     nameOrSignature: "isCompleted"
   ): TypedContractMethod<[user: AddressLike], [boolean], "view">;
-  getFunction(
-    nameOrSignature: "protocolId"
-  ): TypedContractMethod<[], [bigint], "view">;
   getFunction(
     nameOrSignature: "submitSurvey"
   ): TypedContractMethod<
